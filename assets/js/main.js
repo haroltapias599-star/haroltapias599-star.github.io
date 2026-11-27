@@ -83,4 +83,168 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         revealItems.forEach((el) => el.classList.add('is-visible'));
     }
+
+    // 6. Carrusel interactivo de proyectos + Lightbox pantalla completa
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    let activeCarouselApi = null;
+
+    document.querySelectorAll('.carousel').forEach((carousel) => {
+        const track = carousel.querySelector('.carousel__track');
+        const slides = Array.from(carousel.querySelectorAll('.carousel__slide'));
+        const prevBtn = carousel.querySelector('.carousel__btn--prev');
+        const nextBtn = carousel.querySelector('.carousel__btn--next');
+        const expandBtn = carousel.querySelector('.carousel__expand');
+        const dotsContainer = carousel.querySelector('.carousel__dots');
+        const captionEl = carousel.querySelector('.carousel__caption');
+
+        if (!track || slides.length === 0) return;
+
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        let touchStartX = 0;
+
+        // Crear puntos indicadores
+        const dots = slides.map((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = `carousel__dot${idx === 0 ? ' is-active' : ''}`;
+            dot.setAttribute('aria-label', `Ver captura ${idx + 1}`);
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(idx);
+            });
+            if (dotsContainer) dotsContainer.appendChild(dot);
+            return dot;
+        });
+
+        function updateLightboxIfOpen() {
+            if (!lightbox || !lightbox.classList.contains('is-open') || activeCarouselApi !== api) return;
+            const img = slides[currentIndex].querySelector('img');
+            const caption = slides[currentIndex].getAttribute('data-caption') || '';
+            if (img && lightboxImg) {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+            }
+            if (lightboxCaption) {
+                lightboxCaption.textContent = `${currentIndex + 1} / ${slides.length} — ${caption}`;
+            }
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle('is-active', i === currentIndex));
+            if (captionEl) {
+                captionEl.textContent = slides[currentIndex].getAttribute('data-caption') || '';
+            }
+            updateLightboxIfOpen();
+        }
+
+        const api = {
+            next: () => goToSlide(currentIndex + 1),
+            prev: () => goToSlide(currentIndex - 1),
+            openLightbox: () => {
+                if (!lightbox) return;
+                activeCarouselApi = api;
+                stopAutoplay();
+                lightbox.classList.add('is-open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                updateLightboxIfOpen();
+            }
+        };
+
+        function startAutoplay() {
+            stopAutoplay();
+            autoplayTimer = setInterval(api.next, 4500);
+        }
+
+        function stopAutoplay() {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                api.prev();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                api.next();
+            });
+        }
+
+        if (expandBtn) {
+            expandBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                api.openLightbox();
+            });
+        }
+
+        slides.forEach((slide) => {
+            slide.addEventListener('click', () => api.openLightbox());
+        });
+
+        // Soporte táctil (swipe en móvil)
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stopAutoplay();
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) api.next();
+                else api.prev();
+            }
+            startAutoplay();
+        }, { passive: true });
+
+        carousel.addEventListener('mouseenter', stopAutoplay);
+        carousel.addEventListener('mouseleave', () => {
+            if (!lightbox || !lightbox.classList.contains('is-open')) {
+                startAutoplay();
+            }
+        });
+
+        startAutoplay();
+    });
+
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (lightbox) {
+        lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+            el.addEventListener('click', closeLightbox);
+        });
+
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', () => activeCarouselApi && activeCarouselApi.prev());
+        }
+
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', () => activeCarouselApi && activeCarouselApi.next());
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('is-open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight' && activeCarouselApi) activeCarouselApi.next();
+            if (e.key === 'ArrowLeft' && activeCarouselApi) activeCarouselApi.prev();
+        });
+    }
 });

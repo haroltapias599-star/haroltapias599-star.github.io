@@ -208,9 +208,42 @@
                 <div class="projects-grid">
                     <!-- Proyecto 1: BienesRaicesMVC -->
                     <article class="project-card reveal">
-                        <div class="project-card__media">
-                            <img src="assets/img/bienesraices-preview.webp" alt="Vista previa del proyecto Bienes Raíces MVC" loading="lazy">
+                        <div class="project-card__media carousel" data-carousel="bienesraices">
+                            <div class="carousel__track">
+                                <div class="carousel__slide" data-caption="Inicio — Cabecera principal e identidad visual">
+                                    <img src="assets/img/bienes-1-inicio.png" alt="Bienes Raíces MVC - Página de inicio">
+                                </div>
+                                <div class="carousel__slide" data-caption="Catálogo dinámico — Propiedades consultadas desde MySQL">
+                                    <img src="assets/img/bienes-2-propiedades.png" alt="Bienes Raíces MVC - Catálogo de propiedades" loading="lazy">
+                                </div>
+                                <div class="carousel__slide" data-caption="Modo Oscuro — Tema adaptable en toda la plataforma">
+                                    <img src="assets/img/bienes-3-darkmode.png" alt="Bienes Raíces MVC - Modo oscuro activado" loading="lazy">
+                                </div>
+                                <div class="carousel__slide" data-caption="Contacto — Formulario dinámico conectado a PHPMailer (SMTP)">
+                                    <img src="assets/img/bienes-4-contacto.png" alt="Bienes Raíces MVC - Formulario de contacto" loading="lazy">
+                                </div>
+                                <div class="carousel__slide" data-caption="Seguridad — Inicio de sesión protegido hacia el panel Admin">
+                                    <img src="assets/img/bienes-5-login.png" alt="Bienes Raíces MVC - Login de administración" loading="lazy">
+                                </div>
+                            </div>
+
                             <span class="project-card__badge">Código Abierto • Arquitectura MVC</span>
+
+                            <button type="button" class="carousel__expand" aria-label="Ampliar captura en pantalla completa" title="Ver captura en grande">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                            </button>
+
+                            <button type="button" class="carousel__btn carousel__btn--prev" aria-label="Captura anterior">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button type="button" class="carousel__btn carousel__btn--next" aria-label="Siguiente captura">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+
+                            <div class="carousel__bar">
+                                <span class="carousel__caption">Inicio — Cabecera principal e identidad visual</span>
+                                <div class="carousel__dots" role="tablist" aria-label="Seleccionar captura"></div>
+                            </div>
                         </div>
 
                         <div class="project-card__body">
@@ -476,6 +509,29 @@
             </div>
         </div>
     </footer>
+
+    <!-- MODAL VISOR DE CAPTURAS EN PANTALLA COMPLETA -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visor de capturas del proyecto">
+        <div class="lightbox__backdrop" data-lightbox-close></div>
+        <div class="lightbox__content">
+            <button type="button" class="lightbox__close" data-lightbox-close aria-label="Cerrar visor">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Captura anterior">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <figure class="lightbox__figure">
+                <img src="" alt="" id="lightbox-img">
+                <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+            </figure>
+
+            <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Siguiente captura">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </div>
 
     <script src="assets/js/main.js"></script>
 </body>
