@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harol Tapias | Desarrollador de Software & Infraestructura TI</title>
+    <meta name="description" content="Portafolio de Harol Tapias — Tecnólogo en Análisis y Desarrollo de Software (SENA). Desarrollo web con PHP (POO/MVC), JavaScript, MySQL e Infraestructura TI en Cartagena, Colombia.">
+    <meta name="author" content="Harol Tapias">
+    <meta property="og:title" content="Harol Tapias | Desarrollador de Software & Infraestructura TI">
+    <meta property="og:description" content="Aplicaciones web con PHP, MVC, JavaScript y MySQL respaldadas por experiencia real en servidores Linux y redes corporativas.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://haroltapias599-star.github.io/">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Efecto de luz ambiental de fondo -->
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+    <!-- Navegación -->
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Navegación principal">
+            <a href="#inicio" class="nav__logo">
+                Harol<span class="accent">.dev</span>
+            </a>
+
+            <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
+                    <li><a href="#proyectos" class="nav__link">Proyectos</a></li>
+                    <li><a href="#experiencia" class="nav__link">Experiencia</a></li>
+                    <li><a href="#habilidades" class="nav__link">Tecnologías</a></li>
+                    <li><a href="#contacto" class="nav__link nav__link--cta">Contacto</a></li>
+                </ul>
+
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero section" id="inicio">
+            <div class="container hero__grid">
+                <div class="hero__content reveal">
+                    <div class="status-pill">
+                        <span class="status-pill__dot"></span>
+                        Disponible para oportunidades como Desarrollador Junior / TI
+                    </div>
+
+                    <h1 class="hero__title">
+                        Hola, soy <span class="gradient-text">Harol Tapias</span>
+                    </h1>
+
+                    <p class="hero__subtitle">
+                        Tecnólogo en Análisis y Desarrollo de Software &amp; Especialista en Infraestructura TI
+                    </p>
+
+                    <p class="hero__description">
+                        Construyo aplicaciones web estructuradas con <strong>PHP (POO y Arquitectura MVC)</strong>, <strong>JavaScript</strong> y <strong>MySQL</strong>, respaldado por más de un año y medio de experiencia práctica administrando servidores <strong>Linux/Windows</strong>, redes corporativas y soporte de sistemas en entornos empresariales.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="#proyectos" class="btn btn--primary">
+                            Ver Proyectos
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <a href="https://github.com/haroltapias599-star" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            GitHub
+                        </a>
+                        <a href="#contacto" class="btn btn--ghost">
+                            Contactar
+                        </a>
+                    </div>
+
+                    <div class="hero__meta">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Cartagena, Colombia
+                        </span>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            Tecnólogo ADSO — SENA
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ventana de código decorativa -->
+                <div class="hero__visual reveal">
+                    <div class="code-card">
+                        <div class="code-card__header">
+                            <div class="code-card__dots">
+                                <span class="dot dot--red"></span>
+                                <span class="dot dot--yellow"></span>
+                                <span class="dot dot--green"></span>
+                            </div>
+                            <span class="code-card__filename">PerfilProfesional.php</span>
+                        </div>
+                        <pre class="code-card__body"><code><span class="c-kw">namespace</span> <span class="c-cls">Portafolio</span>;
+
+<span class="c-kw">class</span> <span class="c-cls">HarolTapias</span> <span class="c-kw">extends</span> <span class="c-cls">Developer</span> {
+    <span class="c-kw">public string</span> <span class="c-var">$rol</span> = <span class="c-str">'Backend &amp; Web Developer'</span>;
+    <span class="c-kw">public string</span> <span class="c-var">$ciudad</span> = <span class="c-str">'Cartagena, CO'</span>;
+
+    <span class="c-kw">public array</span> <span class="c-var">$stack</span> = [
+        <span class="c-str">'backend'</span>  =&gt; [<span class="c-str">'PHP 8'</span>, <span class="c-str">'POO'</span>, <span class="c-str">'MVC'</span>],
+        <span class="c-str">'frontend'</span> =&gt; [<span class="c-str">'JS'</span>, <span class="c-str">'SASS'</span>, <span class="c-str">'Bootstrap'</span>],
+        <span class="c-str">'datos'</span>    =&gt; [<span class="c-str">'MySQL'</span>, <span class="c-str">'SQL Server'</span>],
+        <span class="c-str">'sistemas'</span> =&gt; [<span class="c-str">'Linux'</span>, <span class="c-str">'Redes'</span>, <span class="c-str">'AD'</span>]
+    ];
+
+    <span class="c-kw">public function</span> <span class="c-fn">enfoque</span>(): <span class="c-cls">string</span> {
+        <span class="c-kw">return</span> <span class="c-str">'Código limpio + infraestructura estable'</span>;
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-box__num">+1.5 años</span>
+                            <span class="stat-box__label">Experiencia en TI &amp; Redes</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box__num">MVC &amp; POO</span>
+                            <span class="stat-box__label">Arquitectura Backend PHP</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box__num">2 Títulos</span>
+                            <span class="stat-box__label">Tecnólogo ADSO &amp; Sistemas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ / VALOR DIFERENCIAL -->
+        <section class="section" id="sobre-mi">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__tag">Sobre mí</span>
+                    <h2 class="section__title">Un perfil híbrido entre Desarrollo e Infraestructura</h2>
+                    <p class="section__subtitle">
+                        No solo escribo código: entiendo cómo se despliega, cómo interactúan los usuarios reales y cómo mantener la infraestructura funcionando sin interrupciones.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal">
+                        <div class="pillar-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="pillar-card__title">Desarrollo Web Estructurado</h3>
+                        <p class="pillar-card__text">
+                            Construcción de aplicaciones web desde el levantamiento de requerimientos hasta la base de datos aplicando POO, patrón MVC, Active Record, validaciones seguras y diseño adaptable.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        </div>
+                        <h3 class="pillar-card__title">Servidores Linux, Redes y Despliegue</h3>
+                        <p class="pillar-card__text">
+                            Experiencia configurando hosting web, servidores locales Linux, Active Directory e infraestructura de red corporativa (Cisco Meraki y Aruba) en empresas de alto volumen operativo.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <h3 class="pillar-card__title">Automatización y Enfoque en el Usuario</h3>
+                        <p class="pillar-card__text">
+                            Trato directo con personal médico, administrativo y operativo para traducir necesidades del día a día en sistemas intuitivos, dashboards y automatizaciones que ahorran horas de trabajo manual.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS DESTACADOS -->
+        <section class="section section--alt" id="proyectos">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__tag">Portafolio</span>
+                    <h2 class="section__title">Proyectos Desarrollados</h2>
+                    <p class="section__subtitle">
+                        Proyectos reales que reflejan mi evolución técnica en arquitectura web, bases de datos relacionales y solución de problemas operativos.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Proyecto 1: BienesRaicesMVC -->
+                    <article class="project-card reveal">
+                        <div class="project-card__media">
+                            <img src="assets/img/bienesraices-preview.webp" alt="Vista previa del proyecto Bienes Raíces MVC" loading="lazy">
+                            <span class="project-card__badge">Código Abierto • Arquitectura MVC</span>
+                        </div>
+
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Bienes Raíces — Plataforma Web &amp; Panel Admin</h3>
+                            <p class="project-card__desc">
+                                Aplicación web completa para la venta y administración de inmuebles desarrollada desde cero con un enrutador propio, patrón <strong>MVC</strong> y <strong>Active Record</strong>. Incluye catálogo público con modo oscuro, autenticación segura de administradores, CRUD de propiedades y vendedores, redimensionamiento automático de imágenes y contacto vía SMTP.
+                            </p>
+
+                            <ul class="project-card__highlights">
+                                <li>Enrutador personalizado para rutas públicas y protegidas por sesión.</li>
+                                <li>Procesamiento de imágenes en servidor con <code>Intervention Image</code> y conversión WebP con <code>Gulp</code>.</li>
+                                <li>Notificaciones por correo electrónico integradas mediante <code>PHPMailer</code>.</li>
+                            </ul>
+
+                            <div class="tag-list">
+                                <span class="tag">PHP 8</span>
+                                <span class="tag">POO / MVC</span>
+                                <span class="tag">Active Record</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">SASS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Gulp</span>
+                            </div>
+
+                            <div class="project-card__footer">
+                                <a href="https://github.com/haroltapias599-star/BienesRaicesMVC" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    Ver Repositorio y SQL
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 2: Sistema Institucional IPS Famysalud -->
+                    <article class="project-card reveal">
+                        <div class="project-card__media project-card__media--clinical">
+                            <div class="clinical-mockup" aria-hidden="true">
+                                <div class="clinical-mockup__bar">
+                                    <span></span><span></span><span></span>
+                                    <small>Sistema Institucional IPS • Dashboard Clínico</small>
+                                </div>
+                                <div class="clinical-mockup__kpis">
+                                    <div>
+                                        <strong>Consultas PYM</strong>
+                                        <span>Control &amp; Trazabilidad</span>
+                                    </div>
+                                    <div>
+                                        <strong>Vacunación</strong>
+                                        <span>Métricas Activas</span>
+                                    </div>
+                                    <div>
+                                        <strong>Roles RBAC</strong>
+                                        <span>Acceso Multinivel</span>
+                                    </div>
+                                </div>
+                                <div class="clinical-mockup__bars">
+                                    <span style="width: 84%"></span>
+                                    <span style="width: 68%"></span>
+                                    <span style="width: 92%"></span>
+                                </div>
+                            </div>
+                            <span class="project-card__badge project-card__badge--corp">Experiencia Real • Sector Salud</span>
+                        </div>
+
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Sistema Web de Gestión Clínica &amp; Automatización — IPS Famysalud</h3>
+                            <p class="project-card__desc">
+                                Desarrollo, implementación y despliegue de aplicativo web institucional para la gestión de información interna, seguimiento de consultas PYM, control de vacunas y visualización de métricas de pacientes tras realizar el levantamiento directo de requerimientos con el personal asistencial.
+                            </p>
+
+                            <ul class="project-card__highlights">
+                                <li>Configuración de roles de usuario con distintos niveles de permisos, capacidades offline y dashboards interactivos.</li>
+                                <li>Diseño de base de datos y despliegue en entornos de hosting y servidores locales Linux.</li>
+                                <li>Automatización de procesamiento de reportes de rutas en VBA (Excel), reduciendo drásticamente tiempos operativos.</li>
+                            </ul>
+
+                            <div class="tag-list">
+                                <span class="tag">PHP Nativo</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">Servidores Linux</span>
+                                <span class="tag">VBA Excel</span>
+                            </div>
+
+                            <div class="project-card__footer">
+                                <span class="private-note">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    Software interno institucional (Fundación Famysalud IPS)
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA Y EDUCACIÓN -->
+        <section class="section" id="experiencia">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__tag">Trayectoria</span>
+                    <h2 class="section__title">Experiencia Profesional y Formación</h2>
+                </div>
+
+                <div class="resume-grid">
+                    <!-- Columna Experiencia -->
+                    <div class="reveal">
+                        <h3 class="resume-col__heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            Experiencia Laboral
+                        </h3>
+
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <span class="timeline__date">Oct 2025 — Abr 2026</span>
+                                <h4 class="timeline__role">Practicante de Desarrollo de Software</h4>
+                                <p class="timeline__org">Fundación Famysalud (IPS) • Cartagena</p>
+                                <p class="timeline__desc">
+                                    Desarrollo de aplicativo web interno (PHP, JS, CSS, Bootstrap y MySQL), administración de bases de datos, despliegue en servidores Linux locales/hosting, automatización de reportes con macros VBA y gestión de cargues en SIGIRES.
+                                </p>
+                            </div>
+
+                            <div class="timeline__item">
+                                <span class="timeline__date">May 2023 — Oct 2023</span>
+                                <h4 class="timeline__role">Auxiliar de Sistemas</h4>
+                                <p class="timeline__org">Coordinadora Mercantil • Cartagena</p>
+                                <p class="timeline__desc">
+                                    Soporte técnico de primer nivel y mesa de ayuda reduciendo tiempos de inactividad operativa, apoyo en configuración de antenas Aruba y equipos Cisco Meraki, y mantenimiento de terminales PDA e impresoras térmicas Zebra.
+                                </p>
+                            </div>
+
+                            <div class="timeline__item">
+                                <span class="timeline__date">Oct 2021 — Abr 2022</span>
+                                <h4 class="timeline__role">Auxiliar de Sistemas</h4>
+                                <p class="timeline__org">Veolia Servicios Industriales • Cartagena</p>
+                                <p class="timeline__desc">
+                                    Gestión de incidentes mediante Proactivanet, administración de usuarios y accesos en Active Directory, despliegue de software corporativo (Siesa, Aprensa) y soporte de red con Cisco Meraki.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Educación -->
+                    <div class="reveal">
+                        <h3 class="resume-col__heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            Educación
+                        </h3>
+
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <span class="timeline__date">Sep 2023 — Dic 2025</span>
+                                <h4 class="timeline__role">Tecnólogo en Análisis y Desarrollo de Software</h4>
+                                <p class="timeline__org">Servicio Nacional de Aprendizaje (SENA) • Cartagena</p>
+                                <p class="timeline__desc">
+                                    Ingeniería de requisitos, diseño de bases de datos relacionales, programación orientada a objetos, arquitectura MVC y desarrollo de aplicaciones web.
+                                </p>
+                            </div>
+
+                            <div class="timeline__item">
+                                <span class="timeline__date">Abr 2020 — Abr 2022</span>
+                                <h4 class="timeline__role">Técnico en Sistemas</h4>
+                                <p class="timeline__org">Servicio Nacional de Aprendizaje (SENA) • Cartagena</p>
+                                <p class="timeline__desc">
+                                    Mantenimiento preventivo y correctivo de hardware/software, redes LAN/WAN, sistemas operativos Windows/Linux y soporte a usuarios.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES / STACK -->
+        <section class="section section--alt" id="habilidades">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__tag">Habilidades</span>
+                    <h2 class="section__title">Stack Tecnológico</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group reveal">
+                        <h3 class="skill-group__title">Desarrollo Web &amp; Backend</h3>
+                        <div class="skill-pills">
+                            <span>PHP 8 (POO &amp; MVC)</span>
+                            <span>Active Record</span>
+                            <span>JavaScript (ES6+)</span>
+                            <span>HTML5 Semántico</span>
+                            <span>CSS3 &amp; SASS (SCSS)</span>
+                            <span>Bootstrap</span>
+                            <span>Gulp 4</span>
+                            <span>Composer</span>
+                            <span>PHPMailer</span>
+                            <span>VBA (Automatización)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <h3 class="skill-group__title">Bases de Datos</h3>
+                        <div class="skill-pills">
+                            <span>MySQL</span>
+                            <span>SQL Server</span>
+                            <span>Diseño Relacional</span>
+                            <span>Consultas SQL</span>
+                            <span>Administración y Respaldo</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <h3 class="skill-group__title">Sistemas, Redes &amp; Herramientas</h3>
+                        <div class="skill-pills">
+                            <span>Git &amp; GitHub</span>
+                            <span>Servidores Linux</span>
+                            <span>Windows &amp; Active Directory</span>
+                            <span>Cisco Meraki &amp; Aruba</span>
+                            <span>Redes LAN / WAN</span>
+                            <span>Proactivanet / Help Desk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="section" id="contacto">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <span class="section__tag">Contacto</span>
+                    <h2 class="contact-card__title">¿Hablamos sobre tu próximo proyecto o vacante?</h2>
+                    <p class="contact-card__text">
+                        Estoy disponible en <strong>Cartagena, Colombia</strong> (presencial, híbrido o remoto) para integrarme a equipos de desarrollo de software o tecnología. Escríbeme y te responderé a la brevedad.
+                    </p>
+
+                    <div class="contact-card__actions">
+                        <a href="mailto:hd.tapiasrada@gmail.com" class="btn btn--primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Enviar correo
+                        </a>
+
+                        <button type="button" class="btn btn--outline" id="copy-email-btn" data-email="hd.tapiasrada@gmail.com">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span id="copy-email-text">Copiar hd.tapiasrada@gmail.com</span>
+                        </button>
+
+                        <a href="https://github.com/haroltapias599-star" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                            Ver perfil en GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>© <span id="year"></span> <strong>Harol Tapias</strong>. Construido desde Cartagena, Colombia.</p>
+            <div class="footer__links">
+                <a href="https://github.com/haroltapias599-star" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:hd.tapiasrada@gmail.com">Correo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
