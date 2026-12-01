@@ -206,7 +206,72 @@
                 </div>
 
                 <div class="projects-grid">
-                    <!-- Proyecto 1: BienesRaicesMVC -->
+                    <!-- Proyecto 1: AppSalon MVC + API JSON -->
+                    <article class="project-card reveal">
+                        <div class="project-card__media carousel" data-carousel="appsalon">
+                            <div class="carousel__track">
+                                <div class="carousel__slide" data-caption="AppSalon — Inicio de sesión y acceso por roles (Cliente / Admin)">
+                                    <img src="assets/img/appsalon-1-login.png" alt="AppSalon MVC - Pantalla de inicio de sesión">
+                                </div>
+                                <div class="carousel__slide" data-caption="Registro — Creación de cuenta con validación y token por correo">
+                                    <img src="assets/img/appsalon-2-registro.png" alt="AppSalon MVC - Crear cuenta de cliente" loading="lazy">
+                                </div>
+                                <div class="carousel__slide" data-caption="Seguridad — Recuperación de contraseña vía SMTP con PHPMailer">
+                                    <img src="assets/img/appsalon-3-recuperar.png" alt="AppSalon MVC - Recuperar contraseña" loading="lazy">
+                                </div>
+                            </div>
+
+                            <span class="project-card__badge">Código Abierto • MVC + API JSON</span>
+
+                            <button type="button" class="carousel__expand" aria-label="Ampliar captura en pantalla completa" title="Ver captura en grande">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                            </button>
+
+                            <button type="button" class="carousel__btn carousel__btn--prev" aria-label="Captura anterior">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button type="button" class="carousel__btn carousel__btn--next" aria-label="Siguiente captura">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+
+                            <div class="carousel__bar">
+                                <span class="carousel__caption">AppSalon — Inicio de sesión y acceso por roles (Cliente / Admin)</span>
+                                <div class="carousel__dots" role="tablist" aria-label="Seleccionar captura"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">AppSalon — Reserva de Citas SPA &amp; Panel Admin</h3>
+                            <p class="project-card__desc">
+                                Sistema Full Stack para la gestión de citas de barbería y salón de belleza con <strong>PHP 8 (POO, MVC y Active Record)</strong> conectado de forma asíncrona mediante <strong>Fetch API</strong> a endpoints JSON propios. Cuenta con autenticación verificada por token, agenda interactiva en 3 pasos y panel administrativo.
+                            </p>
+
+                            <ul class="project-card__highlights">
+                                <li>Reserva interactiva sin recargar página (<code>async/await</code> + <code>Fetch API</code> + alertas con <code>SweetAlert2</code>) validando horarios y fines de semana.</li>
+                                <li>Registro con confirmación de cuenta y restablecimiento de contraseña por token vía <code>PHPMailer</code>.</li>
+                                <li>Panel Admin con filtro de citas por fecha (<code>LEFT OUTER JOIN</code> en MySQL) y CRUD completo de servicios.</li>
+                            </ul>
+
+                            <div class="tag-list">
+                                <span class="tag">PHP 8</span>
+                                <span class="tag">MVC / API REST</span>
+                                <span class="tag">Fetch API (JS)</span>
+                                <span class="tag">MySQL (JOINs)</span>
+                                <span class="tag">SASS</span>
+                                <span class="tag">SweetAlert2</span>
+                                <span class="tag">Gulp 5</span>
+                            </div>
+
+                            <div class="project-card__footer">
+                                <a href="https://github.com/haroltapias599-star/AppSalon_PHP_MVC_JS_SASS" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    Ver Repositorio y SQL
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 2: BienesRaicesMVC -->
                     <article class="project-card reveal">
                         <div class="project-card__media carousel" data-carousel="bienesraices">
                             <div class="carousel__track">
@@ -277,8 +342,8 @@
                         </div>
                     </article>
 
-                    <!-- Proyecto 2: Sistema Institucional IPS Famysalud -->
-                    <article class="project-card reveal">
+                    <!-- Proyecto 3: Sistema Institucional IPS Famysalud -->
+                    <article class="project-card project-card--wide reveal">
                         <div class="project-card__media project-card__media--clinical">
                             <div class="clinical-mockup" aria-hidden="true">
                                 <div class="clinical-mockup__bar">
