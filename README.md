@@ -2,7 +2,7 @@
 
 Sitio web personal y portafolio profesional de **Harol Tapias**, publicado con **GitHub Pages** en:
 
-🔗 **[https://haroltapias599-star.github.io](https://haroltapias599-star.github.io)**
+🔗 **[https://haroltapias.tech](https://haroltapias.tech)**
 
 ## Secciones incluidas
 - **Presentación y perfil híbrido** (Desarrollo de Software + Infraestructura TI).
