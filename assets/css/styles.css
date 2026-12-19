@@ -51,6 +51,8 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -59,6 +61,7 @@ body {
     color: var(--text-primary);
     line-height: 1.65;
     overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -322,9 +325,18 @@ code, pre {
 
 .hero__grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 3rem;
     align-items: center;
+}
+
+.hero__content,
+.hero__visual,
+.project-card,
+.pillar-card,
+.skill-group,
+.resume-grid > div {
+    min-width: 0;
 }
 
 .status-pill {
@@ -339,11 +351,13 @@ code, pre {
     font-size: 0.82rem;
     font-weight: 600;
     margin-bottom: 1.35rem;
+    max-width: 100%;
 }
 
 .status-pill__dot {
     width: 8px;
     height: 8px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--success);
     box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
@@ -489,7 +503,7 @@ code, pre {
    ========================================================================== */
 .pillars-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
 }
 
@@ -533,7 +547,7 @@ code, pre {
    ========================================================================== */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
 }
 
@@ -680,6 +694,8 @@ code, pre {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
 }
 
 .carousel__dots {
@@ -987,7 +1003,7 @@ code, pre {
    ========================================================================== */
 .resume-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 3rem;
 }
 
@@ -1056,7 +1072,7 @@ code, pre {
    ========================================================================== */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
 }
 
@@ -1178,15 +1194,29 @@ code, pre {
     .resume-grid,
     .pillars-grid,
     .skills-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__grid,
+    .resume-grid {
+        gap: 2.25rem;
     }
 
     .hero {
         padding-top: 2.5rem;
+        padding-bottom: 3.8rem;
+    }
+
+    .section {
+        padding: 4.2rem 0;
     }
 }
 
 @media (max-width: 768px) {
+    .container {
+        width: min(1140px, 91%);
+    }
+
     .nav__toggle {
         display: flex;
     }
@@ -1198,9 +1228,10 @@ code, pre {
         right: 0;
         background: var(--bg-secondary);
         border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-lg);
         flex-direction: column;
-        padding: 1.5rem;
-        gap: 1.25rem;
+        padding: 1.35rem 1.5rem 1.6rem;
+        gap: 1.15rem;
         display: none;
     }
 
@@ -1212,22 +1243,315 @@ code, pre {
         flex-direction: column;
         width: 100%;
         text-align: center;
+        gap: 0.35rem;
+    }
+
+    .nav__list li {
+        width: 100%;
+    }
+
+    .nav__link {
+        display: block;
+        padding: 0.55rem 0;
+        font-size: 1rem;
+    }
+
+    .nav__link--cta {
+        display: inline-block;
+        margin-top: 0.35rem;
+        padding: 0.55rem 1.4rem;
+    }
+
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .section__header {
+        margin-bottom: 2.2rem;
+    }
+
+    .projects-grid,
+    .pillars-grid,
+    .skills-grid {
+        gap: 1.35rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding-top: 1.6rem;
+        padding-bottom: 3rem;
+    }
+
+    .status-pill {
+        font-size: 0.75rem;
+        padding: 0.38rem 0.75rem;
+        border-radius: 14px;
+        line-height: 1.35;
+    }
+
+    .hero__title {
+        font-size: clamp(1.9rem, 8vw, 2.4rem);
+    }
+
+    .hero__subtitle {
+        font-size: 1rem;
+    }
+
+    .hero__description,
+    .section__subtitle {
+        font-size: 0.94rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .hero__meta {
+        gap: 0.75rem 1.15rem;
+        font-size: 0.84rem;
+    }
+
+    .code-card__header {
+        padding: 0.6rem 0.9rem;
+    }
+
+    .code-card__body {
+        padding: 0.95rem 1rem;
+        font-size: 0.73rem;
+        line-height: 1.6;
     }
 
     .stats-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .stat-box {
+        padding: 0.7rem 0.4rem;
+    }
+
+    .stat-box__num {
+        font-size: 0.88rem;
+    }
+
+    .stat-box__label {
+        font-size: 0.68rem;
+        line-height: 1.3;
+    }
+
+    /* Tarjetas de proyectos y carrusel sin recortar capturas en móvil */
+    .project-card {
+        border-radius: 14px;
+    }
+
+    .project-card__media:not(.project-card__media--clinical) {
+        height: auto;
+        aspect-ratio: 16 / 9.5;
+    }
+
+    .project-card__media:not(.project-card__media--clinical) img {
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .project-card__badge {
+        top: 0.55rem;
+        left: 0.55rem;
+        font-size: 0.66rem;
+        padding: 0.22rem 0.55rem;
+        max-width: calc(100% - 3.1rem);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .carousel__expand {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 28px;
+        height: 28px;
+    }
+
+    .carousel__btn {
+        width: 29px;
+        height: 29px;
+        top: 44%;
+    }
+
+    .carousel__btn--prev {
+        left: 0.4rem;
+    }
+
+    .carousel__btn--next {
+        right: 0.4rem;
+    }
+
+    .carousel__bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.32rem;
+        padding: 1.35rem 0.65rem 0.45rem;
+    }
+
+    .carousel__caption {
+        font-size: 0.69rem;
+        text-align: center;
+        width: 100%;
     }
 
     .carousel__dots {
+        justify-content: center;
+        flex-wrap: wrap;
         gap: 4px;
     }
 
     .carousel__dot {
-        width: 6px;
-        height: 6px;
+        width: 5.5px;
+        height: 5.5px;
     }
 
     .carousel__dot.is-active {
-        width: 14px;
+        width: 13px;
+    }
+
+    .project-card__media--clinical {
+        height: auto;
+        min-height: 210px;
+        padding: 2.8rem 0.85rem 0;
+    }
+
+    .clinical-mockup {
+        padding: 0.75rem 0.8rem 0.95rem;
+    }
+
+    .clinical-mockup__kpis {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .clinical-mockup__kpis div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .project-card__body,
+    .pillar-card,
+    .skill-group {
+        padding: 1.25rem;
+    }
+
+    .project-card__title {
+        font-size: 1.13rem;
+    }
+
+    .project-card__desc {
+        font-size: 0.89rem;
+    }
+
+    .project-card__highlights li {
+        font-size: 0.84rem;
+    }
+
+    .project-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .project-card__footer .btn {
+        width: 100%;
+    }
+
+    .timeline {
+        padding-left: 1.25rem;
+        gap: 1.6rem;
+    }
+
+    .timeline__item::before {
+        left: -1.67rem;
+    }
+
+    .contact-card {
+        padding: 1.75rem 1.15rem;
+        border-radius: 16px;
+    }
+
+    .contact-card__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .contact-card__actions .btn {
+        width: 100%;
+        font-size: 0.86rem;
+        padding: 0.75rem 0.9rem;
+        word-break: break-word;
+    }
+
+    .footer__inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Visor Lightbox cómodo en móvil */
+    .lightbox__content {
+        width: 95vw;
+    }
+
+    .lightbox__figure {
+        padding-bottom: 3.6rem;
+    }
+
+    .lightbox__figure img {
+        max-height: 70vh;
+        border-radius: 8px;
+    }
+
+    .lightbox__caption {
+        font-size: 0.82rem;
+        padding-inline: 0.5rem;
+    }
+
+    .lightbox__close {
+        top: 0.85rem;
+        right: 0.85rem;
+        width: 38px;
+        height: 38px;
+    }
+
+    .lightbox__nav {
+        top: auto;
+        bottom: 1.15rem;
+        transform: none;
+        width: 42px;
+        height: 42px;
+    }
+
+    .lightbox__nav:hover {
+        transform: none;
+    }
+
+    .lightbox__nav--prev {
+        left: calc(50% - 3.1rem);
+    }
+
+    .lightbox__nav--next {
+        right: calc(50% - 3.1rem);
+    }
+}
+
+@media (max-width: 370px) {
+    .stats-row {
+        grid-template-columns: 1fr;
     }
 }

@@ -246,5 +246,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowRight' && activeCarouselApi) activeCarouselApi.next();
             if (e.key === 'ArrowLeft' && activeCarouselApi) activeCarouselApi.prev();
         });
+
+        // Soporte táctil (swipe) dentro del visor pantalla completa en celular
+        let lbTouchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+            lbTouchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            if (!lightbox.classList.contains('is-open') || !activeCarouselApi) return;
+            const diff = lbTouchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) activeCarouselApi.next();
+                else activeCarouselApi.prev();
+            }
+        }, { passive: true });
     }
 });
