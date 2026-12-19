@@ -1217,4 +1217,17 @@ code, pre {
     .stats-row {
         grid-template-columns: 1fr;
     }
+
+    .carousel__dots {
+        gap: 4px;
+    }
+
+    .carousel__dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .carousel__dot.is-active {
+        width: 14px;
+    }
 }
