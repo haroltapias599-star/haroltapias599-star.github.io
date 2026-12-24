@@ -701,13 +701,13 @@ code, pre {
 .carousel__dots {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4.5px;
     flex-shrink: 0;
 }
 
 .carousel__dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 999px;
     border: none;
     background: rgba(255, 255, 255, 0.42);
@@ -717,7 +717,7 @@ code, pre {
 }
 
 .carousel__dot.is-active {
-    width: 18px;
+    width: 15px;
     background: #38bdf8;
 }
 
